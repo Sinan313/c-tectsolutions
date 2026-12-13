@@ -1,116 +1,45 @@
 # C-Tech Solutions
 
-## Overview
+A demo online learning platform: technology courses plus Islamic and general study resources.
+Plain HTML, CSS and JavaScript, with an optional Supabase backend. Portfolio project, not a real school.
 
-C-Tech Solutions is a premium online learning platform designed to
-transform careers through accessible, engaging, and flexible digital
-education. With over 8 years of expertise in EdTech, we offer
-high-quality courses that make complex topics simple, helping students
-achieve their professional goals.
+## Run locally
 
-**Key highlights:** - Job guarantees for premium plans\
-- 0% interest installments\
-- Scholarships for inclusive access
+    npm run dev    # http://localhost:3000
+    npm test
 
-**Live Site:** Visit [C-Tech Solutions](#)\
-**Target Audience:** Students, professionals, and lifelong learners
-seeking career-boosting skills.\
-**Tech Stack:** Built with **HTML5, CSS3, and vanilla JavaScript** for a
-lightweight, responsive landing page. Hosted on GitHub Pages.
+With `js/config.js` left empty the site runs in **demo mode**: accounts and enrollments stay in your browser, passwords are not stored or checked, and contact messages are not sent.
 
-------------------------------------------------------------------------
+## Connect the backend (Supabase)
 
-## Features
+1. Create a project at supabase.com.
+2. In **SQL Editor**, run `supabase/schema.sql`.
+3. In **Authentication > URL Configuration**, set the Site URL to the address where the site is published.
+4. In **Project Settings > API Keys**, copy the project URL and the **publishable** key into `js/config.js`.
 
-### Flexible Learning Plans
+Signup, login, enrollments and the contact form now use the database. Messages appear in the `messages` table.
+The contact form accepts anonymous messages, so add CAPTCHA or rate limiting before wider use.
 
--   **Basic:** 6 months access -- \$99\
--   **Premium:** 12 months access + job guarantee -- \$199\
--   **Professional:** Lifetime access + updates -- \$299
+## Test payments (Razorpay, optional)
 
-### Job Guarantee
+Only test keys (`rzp_test_...`) are accepted.
 
-Premium and Professional grads get a job offer within 6 months or a full
-refund.
+    npx supabase login
+    npx supabase link --project-ref YOUR_PROJECT_REF
+    npx supabase secrets set RAZORPAY_KEY_ID=rzp_test_xxx RAZORPAY_KEY_SECRET=xxx
+    npx supabase functions deploy checkout
 
-### Support
+Then set `payments: true` in `js/config.js`.
+Prices are in USD. Razorpay needs international payments enabled for that; if orders fail, set the `CURRENCY` secret and update the prices to match.
 
--   24/7 chat support\
--   Phone: +91-120-4567-890 (India), +1 (415) 555-0123 (US)\
--   Email: info@ctechsolutions.com
+## Deploy
 
-### Global Presence
+GitHub: **Settings > Pages > Deploy from a branch > main**.
 
--   Offices in Noida, India\
--   Offices in San Francisco, US
+## Editing content
 
-### FAQs
-
-Covered on-site for quick answers on access, payments, and upgrades.
-
-------------------------------------------------------------------------
-
-## Getting Started
-
-### Prerequisites
-
--   GitHub account\
--   Basic knowledge of HTML/CSS (optional for forking/editing)
-
-### Installation
-
-``` bash
-git clone https://github.com/sinan313/c-tectsolutions.git
-```
-
-Open `index.html` in your browser to view locally.\
-Edit files in the root directory (e.g., `index.html`, `styles.css` if
-separated).
-
-### Deployment
-
--   This is a GitHub Pages site.\
--   Push changes to the **main** branch to auto-deploy.\
--   Enable GitHub Pages in repo settings \> **Pages \> Source: Deploy
-    from a branch (main)**.
-
-------------------------------------------------------------------------
-
-## Usage
-
--   Browse the live site for enrollment.\
--   For developers: Customize the landing page by editing the HTML.\
--   Add sections like course previews or testimonials for better
-    engagement.
-
-------------------------------------------------------------------------
-
-## Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1.  Fork the project\
-2.  Create your feature branch
-    (`git checkout -b feature/AmazingFeature`)\
-3.  Commit your changes (`git commit -m 'Add some AmazingFeature'`)\
-4.  Push to the branch (`git push origin feature/AmazingFeature`)\
-5.  Open a Pull Request
-
-We appreciate improvements in accessibility, SEO, or new content
-sections.
-
-------------------------------------------------------------------------
+Courses, plans and resources are in `js/data.js`. If you add a course or change a price, update the database tables too.
 
 ## License
 
-This project is licensed under the **MIT License** - see the LICENSE
-file for details.\
-(Add a LICENSE file if not present.)
-
-------------------------------------------------------------------------
-
-## Contact
-
-**Project Lead:** Sinan ([@sinan313](https://github.com/sinan313))\
-**Email:** info@ctechsolutions.com\
-**Issues:** Report bugs or suggest features [here](#).
+MIT, see `LICENSE`.
