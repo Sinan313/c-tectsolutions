@@ -26,7 +26,7 @@
                 <a href="#/pricing">Pricing</a>
                 <a href="#/about">About</a>
                 <a href="#/contact">Contact</a>
-                <a href="#/dashboard" data-auth="in" hidden>My courses</a>
+                <a href="#/dashboard" data-auth="in" hidden>Dashboard</a>
                 <button id="themeToggle" class="theme-toggle" type="button">Dark mode</button>
                 <button id="logout" class="btn ghost" data-auth="in" hidden>Log out</button>
                 <a href="#/login" class="btn" data-auth="out">Log in</a>
@@ -89,7 +89,7 @@
                 <ol class="steps">
                     <li><h3>Create an account</h3><p>Sign up with your name and email.</p></li>
                     <li><h3>Pick a course and plan</h3><p>Choose the level of support that suits you.</p></li>
-                    <li><h3>Track it in My courses</h3><p>See your enrollments and payment status in one place.</p></li>
+                    <li><h3>Learn and track progress</h3><p>Work through lessons, take quizzes and follow your progress.</p></li>
                 </ol>
             </div>
 
@@ -97,7 +97,7 @@
                 <div class="heading"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
                 <details class="faq"><summary>Is this a real school?</summary><p>No. It is a portfolio demonstration, so no real purchase or certificate is provided.</p></details>
                 <details class="faq"><summary>How much does a course cost?</summary><p>Each course is $199, $399 or $599, depending on the plan. See <a href="#/pricing">pricing</a>.</p></details>
-                <details class="faq"><summary>Can I cancel an enrollment?</summary><p>Yes. You can cancel any unpaid enrollment from My courses.</p></details>
+                <details class="faq"><summary>Can I cancel an enrollment?</summary><p>Yes. You can cancel any unpaid enrollment from your dashboard.</p></details>
             </div>
 
             <div class="wrap">
@@ -174,10 +174,17 @@
             </div>
         </section>
 
-        <section data-page="dashboard" data-title="My courses" class="wrap narrow" hidden>
+        <section data-page="dashboard" data-title="Dashboard" class="wrap" hidden>
             <h1 id="welcome">Welcome</h1>
-            <p id="accountEmail"></p>
-            <div id="enrollments" class="stack"></div>
+            <p id="accountEmail" class="muted"></p>
+            <div id="stats" class="stat-grid"></div>
+            <div id="resume"></div>
+            <h2>My courses</h2>
+            <div id="enrollments" class="grid"></div>
+        </section>
+
+        <section data-page="learn" data-title="Learn" class="wrap" hidden>
+            <div id="player"></div>
         </section>
 
         <section data-page="privacy" data-title="Privacy" class="wrap narrow" hidden>
@@ -207,7 +214,9 @@
 
     <script src="js/config.js"></script>
     <script src="js/data.js"></script>
+    <script src="js/lessons.js"></script>
     <script src="js/backend.js"></script>
+    <script src="js/lms.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

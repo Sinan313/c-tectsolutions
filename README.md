@@ -13,7 +13,7 @@ With `js/config.js` left empty the site runs in **demo mode**: accounts and enro
 ## Connect the backend (Supabase)
 
 1. Create a project at supabase.com.
-2. In **SQL Editor**, run `supabase/schema.sql`.
+2. In **SQL Editor**, run `supabase/schema.sql`, then `supabase/lms.sql`.
 3. In **Authentication > URL Configuration**, set the Site URL to the address where the site is published.
 4. In **Project Settings > API Keys**, copy the project URL and the **publishable** key into `js/config.js`.
 
@@ -35,6 +35,11 @@ Prices are in USD. Razorpay needs international payments enabled for that; if or
 ## Deploy
 
 GitHub: **Settings > Pages > Deploy from a branch > main**.
+
+## Learning area
+
+Signed-in users get a dashboard, lessons, quizzes and progress tracking. Lessons and quizzes are in `js/lessons.js`.
+Lesson text and quiz answers are public files, and access is checked in the browser only, so do not put paid-only material there.
 
 ## Editing content
 

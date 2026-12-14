@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "dev": "npx --yes http-server@14.1.1 -c-1 -p 3000",
-    "test": "node --test && node --check js/app.js && node --check js/backend.js && node --check js/data.js && node --check js/config.js && node --check js/theme.js"
+    "test": "node --test && node --check js/app.js && node --check js/backend.js && node --check js/data.js && node --check js/config.js && node --check js/theme.js && node --check js/lessons.js && node --check js/lms.js"
   },
   "license": "MIT",
   "repository": {

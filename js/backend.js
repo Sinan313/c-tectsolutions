@@ -32,6 +32,19 @@ window.createBackend = async function (config) {
                 save();
             },
             async cancel(id) { memory.enrollments[memory.user.email] = mine().filter(e => e.id !== id); save(); },
+            async listProgress() { return ((memory.progress ||= {})[memory.user.email] ||= []).slice(); },
+            async setLesson(course_id, lesson_id, done) {
+                const all = (memory.progress ||= {});
+                all[memory.user.email] = (all[memory.user.email] || []).filter(p => !(p.course_id === course_id && p.lesson_id === lesson_id));
+                if (done) all[memory.user.email].push({ course_id, lesson_id });
+                save();
+            },
+            async listScores() { return ((memory.scores ||= {})[memory.user.email] ||= []).slice(); },
+            async saveScore(course_id, score, total) {
+                const all = (memory.scores ||= {});
+                all[memory.user.email] = (all[memory.user.email] || []).filter(s => s.course_id !== course_id).concat({ course_id, score, total });
+                save();
+            },
             async sendMessage() { /* nothing is sent in demo mode */ }
         };
     }
@@ -72,6 +85,17 @@ window.createBackend = async function (config) {
                 if (error) throw new Error(error.code === '23505' ? 'You are already enrolled in this course.' : error.message);
             },
             async cancel(id) { check(await db.from('enrollments').delete().eq('id', id)); },
+            async listProgress() { return check(await db.from('lesson_progress').select('course_id, lesson_id')); },
+            async setLesson(course_id, lesson_id, done) {
+                const table = db.from('lesson_progress');
+                check(done
+                    ? await table.upsert({ course_id, lesson_id }, { onConflict: 'user_id,course_id,lesson_id', ignoreDuplicates: true })
+                    : await table.delete().eq('course_id', course_id).eq('lesson_id', lesson_id));
+            },
+            async listScores() { return check(await db.from('quiz_scores').select('course_id, score, total')); },
+            async saveScore(course_id, score, total) {
+                check(await db.from('quiz_scores').upsert({ course_id, score, total }, { onConflict: 'user_id,course_id' }));
+            },
             async sendMessage(message) { check(await db.from('messages').insert(message)); },
             async checkout(body) {
                 const { data, error } = await db.functions.invoke('checkout', { body });

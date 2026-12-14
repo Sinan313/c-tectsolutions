@@ -69,6 +69,8 @@
                     el('button', { class: 'btn', onclick: () => enroll(course, select.value) }, 'Enroll'))));
     }
 
+    const lms = window.createLms({ $, el, toast, backend, config, getUser: () => user, actions: { pay: (row, course) => pay(row, course), cancel: id => cancel(id) } });
+
     // ---------- Courses ----------
     let level = 'all';
     function renderCourses() {
@@ -126,35 +128,10 @@
         el('ul', {}, ...p.features.map(f => el('li', {}, f))),
         el('a', { class: 'btn', href: '#/courses' }, 'Choose a course'))));
 
-    // ---------- Dashboard ----------
-    async function renderDashboard() {
-        $('#welcome').textContent = `Welcome, ${user.name}`;
-        $('#accountEmail').textContent = user.email;
-        const list = $('#enrollments');
-        list.replaceChildren(el('p', {}, 'Loading…'));
-        try {
-            const rows = await backend.listEnrollments();
-            list.replaceChildren(...rows.map(row => {
-                const course = courses.find(c => c.id === row.course_id);
-                const plan = plans.find(p => p.id === row.plan_id);
-                const paid = row.status === 'paid';
-                return el('div', { class: 'card card-body row between' },
-                    el('div', {}, el('h3', {}, course?.title || row.course_id),
-                        el('p', {}, `${plan?.name} plan · $${plan?.price} · ${paid ? 'Paid' : 'Payment pending'}`)),
-                    paid ? null : el('div', { class: 'row' },
-                        config.payments && !backend.demo ? el('button', { class: 'btn', onclick: () => pay(row, course) }, 'Pay (test)') : null,
-                        el('button', { class: 'btn ghost', onclick: () => cancel(row.id) }, 'Cancel')));
-            }));
-            if (!rows.length) list.replaceChildren(el('p', {}, 'No courses yet. ', el('a', { href: '#/courses' }, 'Browse courses'), '.'));
-        } catch (error) {
-            list.replaceChildren(el('p', {}, 'Could not load your courses.'));
-            toast(error.message, 'error');
-        }
-    }
-
+    // ---------- Dashboard and learning ----------
     async function cancel(id) {
         try { await backend.cancel(id); } catch (error) { toast(error.message, 'error'); }
-        renderDashboard();
+        lms.dashboard();
     }
 
     // ---------- Test payments (Razorpay) ----------
@@ -185,7 +162,7 @@
                     } catch (error) {
                         toast(error.message, 'error');
                     }
-                    renderDashboard();
+                    lms.dashboard();
                 }
             }).open();
         } catch (error) {
@@ -247,19 +224,21 @@
 
     function route() {
         if (!location.hash.startsWith('#/') && location.hash) return; // in-page anchors
-        let name = location.hash.slice(2) || 'home';
+        const [page, courseId, lessonId] = location.hash.slice(2).split('/');
+        let name = page || 'home';
         if (!$(`[data-page="${CSS.escape(name)}"]`)) name = 'home';
-        if (name === 'dashboard' && !user) return location.replace('#/login');
+        if ((name === 'dashboard' || name === 'learn') && !user) return location.replace('#/login');
         if (name === 'login' && user) return location.replace('#/dashboard');
         $$('[data-page]').forEach(page => { page.hidden = page.dataset.page !== name; });
         $$('#menu a').forEach(link => {
-            if (link.getAttribute('href') === `#/${name}`) link.setAttribute('aria-current', 'page');
+            if (link.getAttribute('href') === `#/${name === 'learn' ? 'dashboard' : name}`) link.setAttribute('aria-current', 'page');
             else link.removeAttribute('aria-current');
         });
         document.title = `${$(`[data-page="${name}"]`).dataset.title} | C-Tech Solutions`;
         setMenu(false);
         window.scrollTo(0, 0);
-        if (name === 'dashboard') renderDashboard();
+        if (name === 'dashboard') lms.dashboard();
+        if (name === 'learn') lms.learn(courseId, lessonId);
     }
 
     const counts = { courses: courses.length, resources: resources.length, plans: plans.length };
