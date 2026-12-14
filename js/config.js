@@ -2,7 +2,7 @@
 // To use a real backend, paste the two values from Supabase > Project Settings > API Keys.
 // The publishable key is meant to be public. Never put a secret key in this file.
 window.CTECH_CONFIG = {
-    supabaseUrl: '',
-    supabaseKey: '',
+    supabaseUrl: 'https://rxkvdcmhsxwpuivvpdix.supabase.co',
+    supabaseKey: 'sb_publishable_tYQrDAbEOO4oJW0EZ17rSQ_n0L87X40',
     payments: false // set to true after deploying the checkout function
 };
