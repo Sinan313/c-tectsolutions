@@ -7,8 +7,9 @@
     <meta name="description" content="C-Tech Solutions is a demo online learning platform with technology courses and Islamic studies resources.">
     <link rel="icon" href="logo.png">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="js/theme.js"></script>
 </head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -26,6 +27,7 @@
                 <a href="#/about">About</a>
                 <a href="#/contact">Contact</a>
                 <a href="#/dashboard" data-auth="in" hidden>My courses</a>
+                <button id="themeToggle" class="theme-toggle" type="button">Dark mode</button>
                 <button id="logout" class="btn ghost" data-auth="in" hidden>Log out</button>
                 <a href="#/login" class="btn" data-auth="out">Log in</a>
             </div>
@@ -35,18 +37,71 @@
     <main id="main">
         <section data-page="home" data-title="Home">
             <div class="hero">
-                <div class="wrap">
-                    <h1>Learn technology and Islamic studies in one place</h1>
-                    <p>Project-based tech courses, with a separate library of study resources.</p>
-                    <div class="row center">
-                        <a class="btn light" href="#/courses">Browse courses</a>
-                        <a class="btn outline" href="#/resources">Study resources</a>
+                <div class="wrap hero-grid">
+                    <div>
+                        <p class="eyebrow">Online learning platform</p>
+                        <h1>Build tech skills. <span>Deepen your knowledge.</span></h1>
+                        <p class="lead">Project-based technology courses and a library of Islamic and general study guides, together in one place.</p>
+                        <div class="row">
+                            <a class="btn gold big" href="#/courses">Explore courses</a>
+                            <a class="btn outline big" href="#/resources">Browse study guides</a>
+                        </div>
+                        <dl class="stats">
+                            <div><dt>Courses</dt><dd data-count="courses"></dd></div>
+                            <div><dt>Study guides</dt><dd data-count="resources"></dd></div>
+                            <div><dt>Flexible plans</dt><dd data-count="plans"></dd></div>
+                        </dl>
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                        <div class="window">
+                            <div class="dots"><i></i><i></i><i></i></div>
+                            <pre><b>def</b> learn(topic):
+    <b>while</b> curious(topic):
+        read()
+        practise()
+        build()
+    <b>return</b> <em>"mastery"</em></pre>
+                        </div>
+                        <div class="float one"><strong>Full Stack</strong><span>20 weeks · Projects</span></div>
+                        <div class="float two"><strong>Arabic Grammar</strong><span>Qatr-u-Nida guide</span></div>
                     </div>
                 </div>
             </div>
-            <div class="wrap grid two">
-                <a class="card card-body link" href="#/courses"><h2>Tech courses</h2><p>Web development, Python, PHP, data science, marketing and writing.</p></a>
-                <a class="card card-body link" href="#/resources"><h2>Islamic studies and more</h2><p>Guides for Arabic grammar, fiqh, logic, Thajweed and general subjects.</p></a>
+
+            <div class="wrap block">
+                <div class="heading"><p class="eyebrow">Two ways to learn</p><h2>Choose your path</h2></div>
+                <div class="grid two">
+                    <a class="path tech" href="#/courses"><h3>Technology courses</h3><p>Web development, Python, PHP, data science, marketing and writing.</p><span>View courses →</span></a>
+                    <a class="path studies" href="#/resources"><h3>Islamic and general studies</h3><p>Arabic grammar, fiqh, logic, Thajweed, statistics and more.</p><span>View study guides →</span></a>
+                </div>
+            </div>
+
+            <div class="band">
+                <div class="wrap block">
+                    <div class="heading"><p class="eyebrow">Start here</p><h2>Featured courses</h2></div>
+                    <div id="featuredGrid" class="grid"></div>
+                    <p class="center-text"><a class="btn ghost" href="#/courses">See all courses</a></p>
+                </div>
+            </div>
+
+            <div class="wrap block">
+                <div class="heading"><p class="eyebrow">How it works</p><h2>Three simple steps</h2></div>
+                <ol class="steps">
+                    <li><h3>Create an account</h3><p>Sign up with your name and email.</p></li>
+                    <li><h3>Pick a course and plan</h3><p>Choose the level of support that suits you.</p></li>
+                    <li><h3>Track it in My courses</h3><p>See your enrollments and payment status in one place.</p></li>
+                </ol>
+            </div>
+
+            <div class="wrap block narrow-block">
+                <div class="heading"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
+                <details class="faq"><summary>Is this a real school?</summary><p>No. It is a portfolio demonstration, so no real purchase or certificate is provided.</p></details>
+                <details class="faq"><summary>How much does a course cost?</summary><p>Each course is $199, $399 or $599, depending on the plan. See <a href="#/pricing">pricing</a>.</p></details>
+                <details class="faq"><summary>Can I cancel an enrollment?</summary><p>Yes. You can cancel any unpaid enrollment from My courses.</p></details>
+            </div>
+
+            <div class="wrap">
+                <div class="cta"><h2>Ready to start learning?</h2><p>Find a course that fits your level.</p><a class="btn gold big" href="#/courses">Get started</a></div>
             </div>
         </section>
 
@@ -138,10 +193,13 @@
     </main>
 
     <footer>
-        <div class="wrap row between">
-            <p>© 2026 C-Tech Solutions. Demo project.</p>
-            <p class="row"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="https://github.com/Sinan313">GitHub</a></p>
+        <div class="wrap foot-grid">
+            <div><p class="foot-brand">C-Tech Solutions</p><p>Technology courses and study resources. A demo project.</p></div>
+            <nav aria-label="Learn"><h2>Learn</h2><a href="#/courses">Courses</a><a href="#/resources">Study guides</a><a href="#/pricing">Pricing</a></nav>
+            <nav aria-label="Company"><h2>More</h2><a href="#/about">About</a><a href="#/contact">Contact</a><a href="https://github.com/Sinan313">GitHub</a></nav>
+            <nav aria-label="Legal"><h2>Legal</h2><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></nav>
         </div>
+        <p class="wrap copy">© 2026 C-Tech Solutions. Demo project.</p>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>

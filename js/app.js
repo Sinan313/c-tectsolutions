@@ -37,23 +37,44 @@
     $('#demoBanner').hidden = !backend.demo;
     if (backend.demo) $('#authNote').textContent = 'Demo mode: any email works and your password is not stored.';
 
+    // Line icons for course covers (24x24 paths).
+    const icons = {
+        'digital-marketing': 'M3 11v2a1 1 0 0 0 1 1h3l8 5V5L7 10H4a1 1 0 0 0-1 1zM18 9a4 4 0 0 1 0 6',
+        'full-stack': 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
+        'data-science': 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+        'python': 'M4 17l6-5-6-5M12 19h8',
+        'php': 'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
+        'creative-writing': 'M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3'
+    };
+    function icon(id) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', icons[id] || 'M4 5h16v14H4z');
+        svg.append(path);
+        return svg;
+    }
+
+    function courseCard(course) {
+        const select = el('select', { 'aria-label': `Plan for ${course.title}` },
+            ...plans.map(p => el('option', { value: p.id, selected: p.id === 'premium' }, `${p.name}: $${p.price}`)));
+        return el('article', { class: 'card lift' },
+            el('div', { class: `cover ${course.level}`, 'aria-hidden': 'true' }, icon(course.id)),
+            el('div', { class: 'card-body' },
+                el('p', { class: 'tag' }, `${course.level} · ${course.weeks} weeks`),
+                el('h3', {}, course.title),
+                el('p', { class: 'muted' }, course.text),
+                el('div', { class: 'row' }, select,
+                    el('button', { class: 'btn', onclick: () => enroll(course, select.value) }, 'Enroll'))));
+    }
+
     // ---------- Courses ----------
     let level = 'all';
     function renderCourses() {
         const query = $('#courseSearch').value.trim().toLowerCase();
         const shown = courses.filter(c => (level === 'all' || c.level === level) && `${c.title} ${c.text}`.toLowerCase().includes(query));
-        $('#courseGrid').replaceChildren(...shown.map(course => {
-            const select = el('select', { 'aria-label': `Plan for ${course.title}` },
-                ...plans.map(p => el('option', { value: p.id, selected: p.id === 'premium' }, `${p.name}: $${p.price}`)));
-            return el('article', { class: 'card' },
-                el('div', { class: `cover ${course.level}`, 'aria-hidden': 'true' }, course.title[0]),
-                el('div', { class: 'card-body' },
-                    el('p', { class: 'tag' }, `${course.level} · ${course.weeks} weeks`),
-                    el('h3', {}, course.title),
-                    el('p', {}, course.text),
-                    el('div', { class: 'row' }, select,
-                        el('button', { class: 'btn', onclick: () => enroll(course, select.value) }, 'Enroll'))));
-        }));
+        $('#courseGrid').replaceChildren(...shown.map(courseCard));
         $('#noCourses').hidden = shown.length > 0;
     }
 
@@ -77,7 +98,7 @@
     function renderResources() {
         const query = $('#resourceSearch').value.trim().toLowerCase();
         const shown = resources.filter(r => (area === 'all' || r.area === area) && `${r.title} ${r.text} ${r.topics.join(' ')}`.toLowerCase().includes(query));
-        $('#resourceGrid').replaceChildren(...shown.map(r => el('article', { class: 'card card-body' },
+        $('#resourceGrid').replaceChildren(...shown.map(r => el('article', { class: `card card-body lift guide ${r.area}` },
             el('p', { class: 'tag' }, r.area === 'islamic' ? 'Islamic studies' : 'General studies'),
             el('h3', {}, r.title),
             el('p', {}, r.text),
@@ -240,6 +261,10 @@
         window.scrollTo(0, 0);
         if (name === 'dashboard') renderDashboard();
     }
+
+    const counts = { courses: courses.length, resources: resources.length, plans: plans.length };
+    $$('[data-count]').forEach(node => { node.textContent = counts[node.dataset.count]; });
+    $('#featuredGrid').replaceChildren(...['full-stack', 'data-science', 'python'].map(id => courseCard(courses.find(c => c.id === id))));
 
     updateNav();
     renderCourses();
