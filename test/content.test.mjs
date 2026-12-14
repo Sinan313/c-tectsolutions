@@ -14,3 +14,11 @@ test('every course has lessons and a valid quiz', () => {
         for (const item of quiz) assert.ok(item.options[item.answer], `${course.id}: ${item.q}`);
     }
 });
+
+new Function('window', readFileSync('js/syllabus.js', 'utf8'))(window);
+test('every syllabus adds up to the course length', () => {
+    for (const course of window.CTECH_DATA.courses) {
+        const weeks = window.CTECH_SYLLABUS[course.id].modules.reduce((n, m) => n + m[1], 0);
+        assert.equal(weeks, course.weeks, course.id);
+    }
+});

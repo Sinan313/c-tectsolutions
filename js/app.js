@@ -31,11 +31,11 @@
         user = await backend.getUser();
     } catch (error) {
         console.error(error);
-        toast('The server is unreachable, so the site is running in demo mode.', 'error');
+        toast('The server is unreachable, so the site is running in preview mode.', 'error');
         backend = await window.createBackend({});
     }
     $('#demoBanner').hidden = !backend.demo;
-    if (backend.demo) $('#authNote').textContent = 'Demo mode: any email works and your password is not stored.';
+    if (backend.demo) $('#authNote').textContent = 'Preview mode: accounts are saved only on this device and passwords are not checked or stored.';
 
     // Line icons for course covers (24x24 paths).
     const icons = {
@@ -65,11 +65,42 @@
                 el('p', { class: 'tag' }, `${course.level} · ${course.weeks} weeks`),
                 el('h3', {}, course.title),
                 el('p', { class: 'muted' }, course.text),
+                el('a', { href: `#/course/${course.id}` }, 'View syllabus →'),
                 el('div', { class: 'row' }, select,
                     el('button', { class: 'btn', onclick: () => enroll(course, select.value) }, 'Enroll'))));
     }
 
     const lms = window.createLms({ $, el, toast, backend, config, getUser: () => user, actions: { pay: (row, course) => pay(row, course), cancel: id => cancel(id) } });
+
+    // ---------- Syllabus ----------
+    function renderSyllabus(id) {
+        const course = courses.find(c => c.id === id);
+        if (!course) return location.replace('#/courses');
+        const info = window.CTECH_SYLLABUS[id];
+        const select = el('select', { 'aria-label': 'Plan' },
+            ...plans.map(p => el('option', { value: p.id, selected: p.id === 'premium' }, `${p.name}: $${p.price}`)));
+        const list = items => el('ul', {}, ...items.map(item => el('li', {}, item)));
+        let week = 1;
+        $('#syllabus').replaceChildren(
+            el('a', { href: '#/courses' }, '← All courses'),
+            el('h1', {}, course.title),
+            el('p', { class: 'tag' }, `${course.level} · ${course.weeks} weeks`),
+            el('p', {}, course.text),
+            el('div', { class: 'card card-body' },
+                el('h2', {}, 'Who it is for'), el('p', {}, info.audience),
+                el('h2', {}, 'What you need'), el('p', {}, info.needs),
+                el('h2', {}, 'What you will learn'), list(info.outcomes)),
+            el('h2', {}, 'Week by week'),
+            ...info.modules.map(([title, weeks, topics], i) => {
+                const range = weeks === 1 ? `Week ${week}` : `Weeks ${week}–${week + weeks - 1}`;
+                week += weeks;
+                return el('details', { class: 'faq', open: i === 0 }, el('summary', {}, `${range}: ${title}`), list(topics));
+            }),
+            el('div', { class: 'task' }, el('strong', {}, 'Final project'), el('p', {}, info.project)),
+            el('p', { class: 'muted' }, `${window.CTECH_LESSONS[id].lessons.length} starter lessons and a quiz are online now.`),
+            el('div', { class: 'row' }, select, el('button', { class: 'btn', onclick: () => enroll(course, select.value) }, 'Enroll')));
+        document.title = `${course.title} | C-Tech Solutions`;
+    }
 
     // ---------- Courses ----------
     let level = 'all';
@@ -197,7 +228,7 @@
     onSubmit($('#contactForm'), async (values, form) => {
         await backend.sendMessage(values);
         form.reset();
-        toast(backend.demo ? 'Demo mode: your message was not sent.' : 'Message sent.');
+        toast(backend.demo ? 'Messaging is not connected yet, so your message was not sent.' : 'Message sent.');
     });
 
     $('#logout').addEventListener('click', async () => {
@@ -231,7 +262,7 @@
         if (name === 'login' && user) return location.replace('#/dashboard');
         $$('[data-page]').forEach(page => { page.hidden = page.dataset.page !== name; });
         $$('#menu a').forEach(link => {
-            if (link.getAttribute('href') === `#/${name === 'learn' ? 'dashboard' : name}`) link.setAttribute('aria-current', 'page');
+            if (link.getAttribute('href') === `#/${name === 'learn' ? 'dashboard' : name === 'course' ? 'courses' : name}`) link.setAttribute('aria-current', 'page');
             else link.removeAttribute('aria-current');
         });
         document.title = `${$(`[data-page="${name}"]`).dataset.title} | C-Tech Solutions`;
@@ -239,6 +270,7 @@
         window.scrollTo(0, 0);
         if (name === 'dashboard') lms.dashboard();
         if (name === 'learn') lms.learn(courseId, lessonId);
+        if (name === 'course') renderSyllabus(courseId);
     }
 
     const counts = { courses: courses.length, resources: resources.length, plans: plans.length };

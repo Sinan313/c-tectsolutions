@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>C-Tech Solutions</title>
-    <meta name="description" content="C-Tech Solutions is a demo online learning platform with technology courses and Islamic studies resources.">
+    <meta name="description" content="C-Tech Solutions offers technology courses and Islamic studies resources.">
     <link rel="icon" href="logo.png">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 </head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
-    <p id="demoBanner" class="banner" hidden>Demo site: accounts and enrollments are saved only in this browser.</p>
+    <p id="demoBanner" class="banner" hidden>Preview mode: accounts and enrollments are saved only on this device.</p>
 
     <header>
         <nav class="wrap nav" aria-label="Main">
@@ -95,7 +95,7 @@
 
             <div class="wrap block narrow-block">
                 <div class="heading"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
-                <details class="faq"><summary>Is this a real school?</summary><p>No. It is a portfolio demonstration, so no real purchase or certificate is provided.</p></details>
+                <details class="faq"><summary>Where can I see what a course covers?</summary><p>Open any course and choose “View syllabus” for a week-by-week outline. See <a href="#/courses">courses</a>.</p></details>
                 <details class="faq"><summary>How much does a course cost?</summary><p>Each course is $199, $399 or $599, depending on the plan. See <a href="#/pricing">pricing</a>.</p></details>
                 <details class="faq"><summary>Can I cancel an enrollment?</summary><p>Yes. You can cancel any unpaid enrollment from your dashboard.</p></details>
             </div>
@@ -118,6 +118,10 @@
             <p id="noCourses" hidden>No courses match your search.</p>
         </section>
 
+        <section data-page="course" data-title="Syllabus" class="wrap narrow" hidden>
+            <div id="syllabus" class="stack"></div>
+        </section>
+
         <section data-page="resources" data-title="Resources" class="wrap" hidden>
             <h1>Study resources</h1>
             <p>Outlines of each guide. Downloadable files have not been added yet.</p>
@@ -133,14 +137,14 @@
 
         <section data-page="pricing" data-title="Pricing" class="wrap" hidden>
             <h1>Pricing</h1>
-            <p>One price per course, by plan. Full refund within 30 days. This is a demo, so no real money is taken.</p>
+            <p>One price per course, by plan. Online payment is not open yet, so enrolling costs nothing today.</p>
             <div id="planGrid" class="grid"></div>
         </section>
 
         <section data-page="about" data-title="About" class="wrap narrow" hidden>
             <h1>About</h1>
-            <p>C-Tech Solutions is a portfolio project by Sinan: a small online learning platform that brings technology courses and Islamic studies resources together.</p>
-            <p>It is a demonstration and is not an accredited education provider. <a href="https://github.com/Sinan313/c-tectsolutions">View the source on GitHub</a>.</p>
+            <p>C-Tech Solutions is a small online learning platform by Sinan that brings technology courses and Islamic studies resources together.</p>
+            <p>We are not an accredited education provider. Our goal is to explain each subject in simple, practical steps.</p>
         </section>
 
         <section data-page="contact" data-title="Contact" class="wrap narrow" hidden>
@@ -189,24 +193,24 @@
 
         <section data-page="privacy" data-title="Privacy" class="wrap narrow" hidden>
             <h1>Privacy</h1>
-            <p>In demo mode, your name, email and course choices stay in this browser. Clearing site data removes them.</p>
-            <p>When a server is connected, your account, enrollments and contact messages are stored with Supabase. Test payments are processed by Razorpay. Ask through the contact page to have your data deleted.</p>
+            <p>In preview mode, your name, email, course choices and progress stay on this device. Clearing site data removes them.</p>
+            <p>When a server is connected, your account, enrollments, progress and contact messages are stored with Supabase. If online payment is enabled, it is processed by Razorpay. Ask through the contact page to have your data deleted.</p>
         </section>
 
         <section data-page="terms" data-title="Terms" class="wrap narrow" hidden>
             <h1>Terms</h1>
-            <p>This is a demonstration project. Courses, prices and the refund policy are examples, and no real purchase or certificate is provided. Do not enter real card details.</p>
+            <p>Courses are for learning and do not lead to an accredited qualification. Online payment is not open yet. Course content and prices may change before it opens.</p>
         </section>
     </main>
 
     <footer>
         <div class="wrap foot-grid">
-            <div><p class="foot-brand">C-Tech Solutions</p><p>Technology courses and study resources. A demo project.</p></div>
+            <div><p class="foot-brand">C-Tech Solutions</p><p>Technology courses and study resources.</p></div>
             <nav aria-label="Learn"><h2>Learn</h2><a href="#/courses">Courses</a><a href="#/resources">Study guides</a><a href="#/pricing">Pricing</a></nav>
             <nav aria-label="Company"><h2>More</h2><a href="#/about">About</a><a href="#/contact">Contact</a><a href="https://github.com/Sinan313">GitHub</a></nav>
             <nav aria-label="Legal"><h2>Legal</h2><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></nav>
         </div>
-        <p class="wrap copy">© 2026 C-Tech Solutions. Demo project.</p>
+        <p class="wrap copy">© 2026 C-Tech Solutions.</p>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -215,6 +219,7 @@
     <script src="js/config.js"></script>
     <script src="js/data.js"></script>
     <script src="js/lessons.js"></script>
+    <script src="js/syllabus.js"></script>
     <script src="js/backend.js"></script>
     <script src="js/lms.js"></script>
     <script src="js/app.js"></script>

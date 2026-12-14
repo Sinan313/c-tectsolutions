@@ -1,7 +1,7 @@
 // All site content lives here. Keep plan and course ids in step with supabase/schema.sql.
 window.CTECH_DATA = {
     plans: [
-        { id: 'basic', name: 'Basic', price: 199, features: ['Self-paced video lessons', 'Community forum', 'Completion certificate', '6 months access', 'Email support'] },
+        { id: 'basic', name: 'Basic', price: 199, features: ['Self-paced video lessons', '6 months access', 'Email support'] },
         { id: 'premium', name: 'Premium', price: 399, featured: true, features: ['Everything in Basic', 'Live weekly sessions', 'Monthly 1-on-1 mentoring', 'Project reviews', 'Lifetime access'] },
         { id: 'professional', name: 'Professional', price: 599, features: ['Everything in Premium', 'Weekly 1-on-1 calls', 'Resume and portfolio review', 'Mock interviews', 'Priority support'] }
     ],

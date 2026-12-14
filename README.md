@@ -1,7 +1,7 @@
 # C-Tech Solutions
 
-A demo online learning platform: technology courses plus Islamic and general study resources.
-Plain HTML, CSS and JavaScript, with an optional Supabase backend. Portfolio project, not a real school.
+An online learning platform: technology courses plus Islamic and general study resources.
+Plain HTML, CSS and JavaScript, with an optional Supabase backend. Accounts and messages need the Supabase setup below.
 
 ## Run locally
 
