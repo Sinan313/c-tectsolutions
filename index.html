@@ -141,10 +141,41 @@
             <div id="planGrid" class="grid"></div>
         </section>
 
-        <section data-page="about" data-title="About" class="wrap narrow" hidden>
-            <h1>About</h1>
-            <p>C-Tech Solutions is a small online learning platform by Sinan that brings technology courses and Islamic studies resources together.</p>
-            <p>We are not an accredited education provider. Our goal is to explain each subject in simple, practical steps.</p>
+        <section data-page="about" data-title="About" hidden>
+            <div class="page-hero">
+                <div class="wrap">
+                    <p class="eyebrow">About us</p>
+                    <h1>Simple learning, step by step</h1>
+                    <p class="lead">C-Tech Solutions brings technology courses and Islamic studies resources together in one place.</p>
+                </div>
+            </div>
+            <div class="wrap block">
+                <div class="heading"><p class="eyebrow">Our aim</p><h2>Explain every subject clearly</h2></div>
+                <ul class="steps plain">
+                    <li><h3>Plain language</h3><p>Short lessons that get to the point, with examples where they help.</p></li>
+                    <li><h3>Practice first</h3><p>Each lesson ends with a task, so you use what you have just read.</p></li>
+                    <li><h3>See your progress</h3><p>Your dashboard shows finished lessons and quiz scores.</p></li>
+                </ul>
+            </div>
+            <div class="band">
+                <div class="wrap block">
+                    <div class="heading"><p class="eyebrow">What you can study</p><h2>Two areas, one platform</h2></div>
+                    <div class="grid two">
+                        <a class="path tech" href="#/courses"><h3>Technology courses</h3><p>Web development, Python, PHP, data science, digital marketing and creative writing.</p><span>View courses →</span></a>
+                        <a class="path studies" href="#/resources"><h3>Islamic and general studies</h3><p>Outlines for Arabic grammar, fiqh, logic, Thajweed, statistics and more.</p><span>View study guides →</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="wrap block narrow-block">
+                <div class="founder card card-body">
+                    <span class="avatar" aria-hidden="true">MS</span>
+                    <div><p class="eyebrow">Founder</p><h2>Mohammed Sinan</h2><p class="muted">Created and maintains C-Tech Solutions.</p><a href="https://github.com/Sinan313">GitHub profile →</a></div>
+                </div>
+                <p class="muted center-text">We are not an accredited education provider.</p>
+            </div>
+            <div class="wrap">
+                <div class="cta"><h2>Have a question?</h2><p>Send us a message and tell us what you want to learn.</p><a class="btn gold big" href="#/contact">Contact us</a></div>
+            </div>
         </section>
 
         <section data-page="contact" data-title="Contact" class="wrap narrow" hidden>
@@ -159,22 +190,38 @@
         </section>
 
         <section data-page="login" data-title="Log in" class="wrap" hidden>
-            <h1>Your account</h1>
-            <p id="authNote"></p>
-            <div class="grid two">
-                <form id="loginForm" class="card card-body">
-                    <h2>Log in</h2>
-                    <label>Email <input name="email" type="email" required autocomplete="email"></label>
-                    <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
-                    <button class="btn" type="submit">Log in</button>
-                </form>
-                <form id="signupForm" class="card card-body">
-                    <h2>Create account</h2>
-                    <label>Full name <input name="name" required maxlength="100" autocomplete="name"></label>
-                    <label>Email <input name="email" type="email" required autocomplete="email"></label>
-                    <label>Password <input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
-                    <button class="btn" type="submit">Sign up</button>
-                </form>
+            <div class="auth card">
+                <div class="auth-side">
+                    <img src="logo.png" alt="" width="180">
+                    <h2>Learn at your own pace</h2>
+                    <ul class="ticks">
+                        <li>Week-by-week course syllabuses</li>
+                        <li>Short lessons with practice tasks</li>
+                        <li>Quizzes and progress tracking</li>
+                    </ul>
+                </div>
+                <div class="auth-main">
+                    <h1 id="authTitle">Welcome back</h1>
+                    <div id="authTabs" class="tabs" role="group" aria-label="Choose log in or sign up">
+                        <button type="button" data-value="login" aria-pressed="true">Log in</button>
+                        <button type="button" data-value="signup" aria-pressed="false">Create account</button>
+                    </div>
+                    <p id="authNote" class="muted"></p>
+                    <p id="authMsg" class="notice" role="alert" hidden></p>
+                    <form id="loginForm" class="stack">
+                        <label>Email <input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+                        <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+                        <label class="option"><input type="checkbox" class="show-password"> Show password</label>
+                        <button class="btn big" type="submit">Log in</button>
+                    </form>
+                    <form id="signupForm" class="stack" hidden>
+                        <label>Full name <input name="name" required maxlength="100" autocomplete="name"></label>
+                        <label>Email <input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+                        <label>Password <input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+                        <label class="option"><input type="checkbox" class="show-password"> Show password</label>
+                        <button class="btn big" type="submit">Create account</button>
+                    </form>
+                </div>
             </div>
         </section>
 

@@ -202,15 +202,44 @@
     }
 
     // ---------- Forms ----------
-    function onSubmit(form, handler) {
+    function authMessage(text, type = 'error') {
+        const box = $('#authMsg');
+        box.textContent = text;
+        box.className = `notice ${type}`;
+        box.hidden = !text;
+    }
+    // Plain-language versions of common Supabase errors.
+    function friendly(error) {
+        const text = error.message || '';
+        if (/rate limit/i.test(text)) return 'Too many emails have been sent. Please wait about an hour, then try again.';
+        if (/not confirmed/i.test(text)) return 'Please confirm your email first. Open the link we emailed you (check spam too), then log in.';
+        if (/invalid login/i.test(text)) return 'Wrong email or password.';
+        if (/already registered/i.test(text)) return 'This email already has an account. Please log in.';
+        return text || 'Something went wrong. Please try again.';
+    }
+    const authError = error => authMessage(friendly(error));
+    function showAuth(mode) {
+        $('#loginForm').hidden = mode !== 'login';
+        $('#signupForm').hidden = mode !== 'signup';
+        $('#authTitle').textContent = mode === 'login' ? 'Welcome back' : 'Create your account';
+        $$('#authTabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === mode)));
+        authMessage('');
+    }
+    chips($('#authTabs'), showAuth);
+    $$('.show-password').forEach(box => box.addEventListener('change', () => {
+        $('[name=password]', box.closest('form')).type = box.checked ? 'text' : 'password';
+    }));
+
+    function onSubmit(form, handler, onError = error => toast(error.message, 'error')) {
         form.addEventListener('submit', async event => {
             event.preventDefault();
             const button = $('button[type=submit]', form);
             button.disabled = true;
             try {
+                if (form.closest('.auth')) authMessage('');
                 await handler(Object.fromEntries(new FormData(form)), form);
             } catch (error) {
-                toast(error.message, 'error');
+                onError(error);
             }
             button.disabled = false;
         });
@@ -218,13 +247,16 @@
 
     function finishAuth(result, form) {
         form.reset();
-        if (result.confirm) return toast('Check your email to confirm your account, then log in.');
+        if (result.confirm) {
+            showAuth('login');
+            return authMessage('Account created. Open the link we emailed you to confirm it, then log in.', 'success');
+        }
         user = result.user;
         updateNav();
         location.hash = '#/dashboard';
     }
-    onSubmit($('#loginForm'), async (values, form) => finishAuth(await backend.signIn(values), form));
-    onSubmit($('#signupForm'), async (values, form) => finishAuth(await backend.signUp(values), form));
+    onSubmit($('#loginForm'), async (values, form) => finishAuth(await backend.signIn(values), form), authError);
+    onSubmit($('#signupForm'), async (values, form) => finishAuth(await backend.signUp(values), form), authError);
     onSubmit($('#contactForm'), async (values, form) => {
         await backend.sendMessage(values);
         form.reset();
