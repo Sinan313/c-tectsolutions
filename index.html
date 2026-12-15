@@ -105,9 +105,12 @@
             </div>
         </section>
 
-        <section data-page="courses" data-title="Courses" class="wrap" hidden>
-            <h1>Courses</h1>
-            <input id="courseSearch" type="search" placeholder="Search courses" aria-label="Search courses">
+        <section data-page="courses" data-title="Courses" hidden>
+            <div class="page-hero">
+                <div class="wrap"><p class="eyebrow">Courses</p><h1>Find your course</h1><p class="lead">Six courses with a week-by-week syllabus, starter lessons and a quiz.</p></div>
+            </div>
+            <div class="wrap block">
+                <input id="courseSearch" type="search" placeholder="Search courses" aria-label="Search courses">
             <div id="levelChips" class="chips">
                 <button data-value="all" aria-pressed="true">All</button>
                 <button data-value="beginner" aria-pressed="false">Beginner</button>
@@ -116,15 +119,26 @@
             </div>
             <div id="courseGrid" class="grid"></div>
             <p id="noCourses" hidden>No courses match your search.</p>
+            </div>
+            <div class="band"><div class="wrap block">
+                <div class="heading"><p class="eyebrow">Not sure?</p><h2>Which level suits you</h2></div><div class="info">
+                    <div class="card card-body"><h3>Beginner</h3><p class="muted">New to the subject. Start with Python, Digital Marketing or Creative Writing.</p></div>
+                    <div class="card card-body"><h3>Intermediate</h3><p class="muted">You know the basics. Try Full Stack or PHP.</p></div>
+                    <div class="card card-body"><h3>Advanced</h3><p class="muted">You can already write some Python. Try Data Science.</p></div>
+                </div>
+            </div></div>
         </section>
 
         <section data-page="course" data-title="Syllabus" class="wrap narrow" hidden>
             <div id="syllabus" class="stack"></div>
         </section>
 
-        <section data-page="resources" data-title="Resources" class="wrap" hidden>
-            <h1>Study resources</h1>
-            <p>Outlines of each guide. Downloadable files have not been added yet.</p>
+        <section data-page="resources" data-title="Resources" hidden>
+            <div class="page-hero">
+                <div class="wrap"><p class="eyebrow">Library</p><h1>Study resources</h1><p class="lead">Topic outlines for Islamic and general subjects. Open a card to see what it covers.</p></div>
+            </div>
+            <div class="wrap block">
+                
             <input id="resourceSearch" type="search" placeholder="Search resources" aria-label="Search resources">
             <div id="areaChips" class="chips">
                 <button data-value="all" aria-pressed="true">All</button>
@@ -133,12 +147,36 @@
             </div>
             <div id="resourceGrid" class="grid"></div>
             <p id="noResources" hidden>No resources match your search.</p>
+            </div>
+            <div class="band"><div class="wrap block">
+                <div class="heading"><p class="eyebrow">Study tips</p><h2>Get more from each guide</h2></div><div class="info">
+                    <div class="card card-body"><h3>Preview</h3><p class="muted">Read the topic list first and note what you already know.</p></div>
+                    <div class="card card-body"><h3>Practise</h3><p class="muted">Explain each topic in your own words or to a classmate.</p></div>
+                    <div class="card card-body"><h3>Review</h3><p class="muted">Come back after a day and a week to check what you remember.</p></div>
+                </div>
+                <p class="muted center-text">These are outlines. Full notes and downloads are not available yet.</p>
+            </div></div>
         </section>
 
-        <section data-page="pricing" data-title="Pricing" class="wrap" hidden>
-            <h1>Pricing</h1>
-            <p>One price per course, by plan. Online payment is not open yet, so enrolling costs nothing today.</p>
-            <div id="planGrid" class="grid"></div>
+        <section data-page="pricing" data-title="Pricing" hidden>
+            <div class="page-hero">
+                <div class="wrap"><p class="eyebrow">Pricing</p><h1>One price per course</h1><p class="lead">Choose the support you want. Online payment is not open yet, so enrolling costs nothing today.</p></div>
+            </div>
+            <div class="wrap block">
+                <div id="planGrid" class="grid"></div>
+            </div>
+            <div class="band"><div class="wrap block">
+                <div class="heading"><p class="eyebrow">Compare</p><h2>Plans side by side</h2></div><div class="table-wrap card"><table>
+                    <thead><tr><th>What you get</th><th>Basic</th><th>Premium</th><th>Professional</th></tr></thead>
+                    <tbody id="planTable"></tbody>
+                </table></div>
+            </div></div>
+            <div class="wrap block narrow-block">
+                <div class="heading"><p class="eyebrow">Questions</p><h2>About pricing</h2></div>
+                <details class="faq"><summary>Do I pay when I enroll?</summary><p>No. Online payment is not open yet. Your enrollment shows “Payment pending”.</p></details>
+                <details class="faq"><summary>Can I change my plan?</summary><p>Yes. Cancel the unpaid enrollment from your dashboard and enroll again with another plan.</p></details>
+                <details class="faq"><summary>Is the price monthly?</summary><p>No. The price shown is per course.</p></details>
+            </div>
         </section>
 
         <section data-page="about" data-title="About" hidden>
@@ -178,15 +216,26 @@
             </div>
         </section>
 
-        <section data-page="contact" data-title="Contact" class="wrap narrow" hidden>
-            <h1>Contact</h1>
-            <form id="contactForm" class="card card-body">
+        <section data-page="contact" data-title="Contact" hidden>
+            <div class="page-hero">
+                <div class="wrap"><p class="eyebrow">Contact</p><h1>We are here to help</h1><p class="lead">Ask about a course, a study guide or your account.</p></div>
+            </div>
+            <div class="wrap block">
+                <div class="contact-grid">
+                    <form id="contactForm" class="card card-body">
                 <label>Name <input name="name" required maxlength="100" autocomplete="name"></label>
                 <label>Email <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
                 <label>Subject <input name="subject" required maxlength="150"></label>
                 <label>Message <textarea name="message" rows="5" required maxlength="4000"></textarea></label>
                 <button class="btn" type="submit">Send message</button>
             </form>
+                    <div class="stack">
+                        <div class="card card-body"><h3>Course questions</h3><p class="muted">Tell us the course name and what you already know.</p></div>
+                        <div class="card card-body"><h3>Account help</h3><p class="muted">Include the email you signed up with. Never send your password.</p></div>
+                        <div class="card card-body"><h3>Delete my data</h3><p class="muted">Write “Delete my account” as the subject, using your account email.</p></div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section data-page="login" data-title="Log in" class="wrap" hidden>
@@ -238,15 +287,33 @@
             <div id="player"></div>
         </section>
 
-        <section data-page="privacy" data-title="Privacy" class="wrap narrow" hidden>
-            <h1>Privacy</h1>
-            <p>In preview mode, your name, email, course choices and progress stay on this device. Clearing site data removes them.</p>
-            <p>When a server is connected, your account, enrollments, progress and contact messages are stored with Supabase. If online payment is enabled, it is processed by Razorpay. Ask through the contact page to have your data deleted.</p>
+        <section data-page="privacy" data-title="Privacy" hidden>
+            <div class="page-hero">
+                <div class="wrap"><p class="eyebrow">Privacy</p><h1>Privacy</h1><p class="lead">What we store and why.</p></div>
+            </div>
+            <div class="wrap block narrow legal">
+                <h2>What we collect</h2><p>Your name, email, course enrollments, lesson progress, quiz scores and any message you send through the contact page.</p>
+                <h2>Why we collect it</h2><p>To sign you in, show your courses and progress, and reply to your messages.</p>
+                <h2>Where it is kept</h2><p>Account and course data is stored with Supabase. The site is hosted on GitHub Pages and loads fonts from Google and a code library from jsDelivr. These services may receive your IP address.</p>
+                <h2>On your device</h2><p>Your browser keeps your sign-in session and your light or dark mode choice.</p>
+                <h2>Passwords</h2><p>Sign-in is handled by Supabase Auth, which stores passwords only in hashed form.</p>
+                <h2>Your choices</h2><p>You can ask us to see, correct or delete your data through the contact page.</p>
+                <p class="muted">Last updated: 14 December 2026. Questions? <a href="#/contact">Contact us</a>.</p>
+            </div>
         </section>
 
-        <section data-page="terms" data-title="Terms" class="wrap narrow" hidden>
-            <h1>Terms</h1>
-            <p>Courses are for learning and do not lead to an accredited qualification. Online payment is not open yet. Course content and prices may change before it opens.</p>
+        <section data-page="terms" data-title="Terms" hidden>
+            <div class="page-hero">
+                <div class="wrap"><p class="eyebrow">Terms</p><h1>Terms</h1><p class="lead">The rules for using this site.</p></div>
+            </div>
+            <div class="wrap block narrow legal">
+                <h2>About the courses</h2><p>Courses are for learning. They do not lead to an accredited qualification.</p>
+                <h2>Your account</h2><p>Use your own email address, keep your password private and tell us if you think someone else has used your account.</p>
+                <h2>Fair use</h2><p>Do not try to break the site, access other people’s data or send spam.</p>
+                <h2>Payments</h2><p>Online payment is not open yet. Prices may change before it opens, and payment and refund terms will be shown before you are asked to pay.</p>
+                <h2>Content</h2><p>Lessons and outlines may be updated or corrected. Please tell us if you find a mistake.</p>
+                <p class="muted">Last updated: 14 December 2026. Questions? <a href="#/contact">Contact us</a>.</p>
+            </div>
         </section>
     </main>
 

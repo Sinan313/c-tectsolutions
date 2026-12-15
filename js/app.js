@@ -159,6 +159,17 @@
         el('ul', {}, ...p.features.map(f => el('li', {}, f))),
         el('a', { class: 'btn', href: '#/courses' }, 'Choose a course'))));
 
+    // Comparison rows come from the plan data: each plan includes everything in the one before it.
+    const included = [];
+    plans.forEach((plan, level) => plan.features.forEach(feature => {
+        if (!feature.startsWith('Everything')) included.push([feature, level]);
+    }));
+    $('#planTable').replaceChildren(...included
+        .filter(([feature]) => !/access$/.test(feature))
+        .map(([feature, level]) => el('tr', {}, el('th', { scope: 'row' }, feature),
+            ...plans.map((p, i) => el('td', { 'aria-label': i >= level ? 'Included' : 'Not included' }, i >= level ? '✓' : '—')))),
+        el('tr', {}, el('th', { scope: 'row' }, 'Access'), el('td', {}, '6 months'), el('td', {}, 'Lifetime'), el('td', {}, 'Lifetime')));
+
     // ---------- Dashboard and learning ----------
     async function cancel(id) {
         try { await backend.cancel(id); } catch (error) { toast(error.message, 'error'); }

@@ -198,6 +198,19 @@ footer a:hover { color: #fff; }
 .founder { flex-direction: row; align-items: center; gap: 1.5rem; margin-bottom: 1.25rem; }
 .avatar { flex: none; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--brand), #19ab97); color: #fff; font: 800 1.7rem var(--head); }
 
+/* Filled-out pages */
+.page-hero + .block { padding-block: 3rem; }
+.info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.25rem; }
+.contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: start; }
+.table-wrap { overflow-x: auto; max-width: 900px; margin-inline: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: .75rem .6rem; border-bottom: 1px solid var(--line); text-align: center; }
+th[scope="row"], thead th:first-child { text-align: left; font-weight: 500; }
+td { color: var(--teal); font-weight: 700; }
+.legal h2 { font-size: 1.3rem; margin: 1.5rem 0 .4rem; }
+.legal h2:first-child { margin-top: 0; }
+@media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } th, td { padding: .6rem .35rem; font-size: .82rem; } }
+
 /* Dashboard and lessons */
 .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-block: 1.5rem; }
 .stat strong { font: 800 2.2rem/1.1 var(--head); color: var(--brand); }
