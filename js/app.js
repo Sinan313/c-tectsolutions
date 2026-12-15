@@ -296,6 +296,11 @@
     menu.addEventListener('click', event => { if (event.target.closest('a, button')) setMenu(false); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
 
+    // A message belongs to the page it appeared on, so close it when the user follows a link.
+    document.addEventListener('click', event => {
+        if (event.target.closest('a[href^="#/"]')) $('#toast').classList.remove('show');
+    });
+
     function route() {
         if (!location.hash.startsWith('#/') && location.hash) return; // in-page anchors
         const [page, courseId, lessonId] = location.hash.slice(2).split('/');
